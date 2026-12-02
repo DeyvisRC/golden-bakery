@@ -1,0 +1,7 @@
+# Archivos que genera NetBeans al compilar (no se suben)
+escritorio/build/
+escritorio/dist/
+escritorio/nbproject/private/
+
+# Configuración local de cada computadora
+conexion.properties

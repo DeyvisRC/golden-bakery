@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Golden Bakery · Minitortas personalizadas en Huánuco</title>
+  <meta name="description" content="Minitortas personalizadas, cupcakes y combos de celebración en Huánuco. Haz tu pedido en línea.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- ================= ENCABEZADO ================= -->
+  <header class="encabezado">
+    <nav class="contenedor nav">
+      <a href="#inicio" class="logo">Golden Bakery</a>
+      <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="menu">
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#productos">Productos</a></li>
+        <li><a href="#disenos">Diseños</a></li>
+        <li><a href="#como-pedir">Cómo pedir</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================= INICIO ================= -->
+    <section class="inicio" id="inicio">
+      <div class="contenedor inicio-grid">
+        <div class="inicio-texto">
+          <p class="etiqueta">Huánuco · Minitortas personalizadas</p>
+          <h1>Una minitorta hecha a tu medida</h1>
+          <p class="lead">En Golden Bakery diseñamos cada minitorta según lo que quieras celebrar: el personaje, el mensaje y los colores que elijas. Ideal para cumpleaños, aniversarios y graduaciones.</p>
+          <div class="botones">
+            <a href="#contacto" class="btn btn-primario">Hacer mi pedido</a>
+            <a href="#disenos" class="btn btn-secundario">Ver diseños</a>
+          </div>
+        </div>
+        <div class="collage" aria-hidden="true">
+          <img src="img/gatitos.jpg" alt="" class="foto f1">
+          <img src="img/corazon-cerezas.jpg" alt="" class="foto f2">
+          <img src="img/corona-princesa.jpg" alt="" class="foto f3">
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= NOSOTROS ================= -->
+    <section class="seccion blanco" id="nosotros">
+      <div class="contenedor nosotros-grid">
+        <div>
+          <p class="etiqueta">Sobre nosotros</p>
+          <h2>Una pastelería de Huánuco con mucho detalle</h2>
+          <p>Somos una pastelería especializada en minitortas personalizadas. Cada pedido empieza con una conversación: nos cuentas qué celebras, qué personaje o frase quieres y cómo lo imaginas, y nosotros lo convertimos en una minitorta única.</p>
+          <p>Trabajamos por encargo, cuidando el sabor, la decoración y la presentación, para que cada regalo se vea tan bonito como se siente.</p>
+        </div>
+        <div class="datos">
+          <div class="dato"><h3>A medida</h3><p>Diseñamos según tu idea.</p></div>
+          <div class="dato"><h3>Hecho a mano</h3><p>Decoración cuidada en cada detalle.</p></div>
+          <div class="dato"><h3>Para toda ocasión</h3><p>Cumpleaños, aniversarios y graduaciones.</p></div>
+          <div class="dato"><h3>Desde Huánuco</h3><p>Pedidos coordinados por WhatsApp.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRODUCTOS ================= -->
+    <section class="seccion crema" id="productos">
+      <div class="contenedor">
+        <header class="encabezado-seccion">
+          <p class="etiqueta">Productos</p>
+          <h2>Lo que puedes pedir</h2>
+          <p>Desde una minitorta para una cena especial hasta un combo completo para toda la fiesta.</p>
+        </header>
+        <div class="tarjetas">
+          <article class="tarjeta">
+            <span class="insignia dorado"></span>
+            <h3>Minitortas personalizadas</h3>
+            <p>Diseños temáticos con personajes, frases y colores a tu elección. Perfectas para regalar.</p>
+            <p class="precio">S/ 25.00</p>
+            <button class="btn-pedir" data-producto="1">Pedir este</button>
+          </article>
+          <article class="tarjeta">
+            <span class="insignia rosa"></span>
+            <h3>Box de cupcakes</h3>
+            <p>Con crema y decoración a juego con tu minitorta, o solos para fiestas pequeñas.</p>
+            <p class="precio">S/ 35.00</p>
+            <button class="btn-pedir" data-producto="2">Pedir este</button>
+          </article>
+          <article class="tarjeta">
+            <span class="insignia cafe"></span>
+            <h3>Box grande · combo</h3>
+            <p>Una minitorta y cupcakes a juego, pensados para cumpleaños, aniversarios y graduaciones.</p>
+            <p class="precio">S/ 50.00 <small>aprox.</small></p>
+            <button class="btn-pedir" data-producto="3">Pedir este</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GALERÍA ================= -->
+    <section class="seccion blanco" id="disenos">
+      <div class="contenedor">
+        <header class="encabezado-seccion">
+          <p class="etiqueta">Nuestros diseños</p>
+          <h2>Inspírate con nuestras minitortas</h2>
+          <p>Haz clic en una foto para verla más grande. Usa los filtros para encontrar el tipo de celebración que buscas.</p>
+        </header>
+        <div class="filtros">
+          <button class="filtro activo" data-filtro="todos">Todos</button>
+          <button class="filtro" data-filtro="Cumpleaños">Cumpleaños</button>
+          <button class="filtro" data-filtro="Aniversario">Aniversario</button>
+          <button class="filtro" data-filtro="Graduación">Graduación</button>
+          <button class="filtro" data-filtro="Personajes">Personajes</button>
+        </div>
+        <div class="galeria">
+          <figure data-cat="Cumpleaños"><img src="img/gatitos.jpg" alt="Minitorta de gatitos enamorados" loading="lazy"><figcaption><strong>Gatitos enamorados</strong><span>Cumpleaños</span></figcaption></figure>
+          <figure data-cat="Personajes"><img src="img/superheroe.jpg" alt="Minitorta de superhéroe" loading="lazy"><figcaption><strong>Superhéroe de cumpleaños</strong><span>Personajes</span></figcaption></figure>
+          <figure data-cat="Cumpleaños"><img src="img/mariposas.jpg" alt="Minitorta con mariposas rosa y coral" loading="lazy"><figcaption><strong>Mariposas en tonos rosa y coral</strong><span>Cumpleaños</span></figcaption></figure>
+          <figure data-cat="Aniversario"><img src="img/corazon-10-meses.jpg" alt="Minitorta corazón de 10 meses" loading="lazy"><figcaption><strong>Corazón de 10 meses</strong><span>Aniversario</span></figcaption></figure>
+          <figure data-cat="Cumpleaños"><img src="img/corazon-cerezas.jpg" alt="Minitorta corazón con cerezas" loading="lazy"><figcaption><strong>Corazón con cerezas</strong><span>Cumpleaños</span></figcaption></figure>
+          <figure data-cat="Graduación"><img src="img/policia.jpg" alt="Minitorta tema policía" loading="lazy"><figcaption><strong>Tema policía</strong><span>Graduación</span></figcaption></figure>
+          <figure data-cat="Personajes"><img src="img/spiderman.jpg" alt="Minitorta tema Spider-Man" loading="lazy"><figcaption><strong>Tema Spider-Man</strong><span>Personajes</span></figcaption></figure>
+          <figure data-cat="Personajes"><img src="img/stitch.jpg" alt="Minitorta tema Stitch" loading="lazy"><figcaption><strong>Tema Stitch</strong><span>Personajes</span></figcaption></figure>
+          <figure data-cat="Graduación"><img src="img/graduacion.jpg" alt="Minitorta de graduación verde y dorada" loading="lazy"><figcaption><strong>Graduación verde y dorada</strong><span>Graduación</span></figcaption></figure>
+          <figure data-cat="Cumpleaños"><img src="img/corona-princesa.jpg" alt="Minitorta corona de princesa" loading="lazy"><figcaption><strong>Corona de princesa</strong><span>Cumpleaños</span></figcaption></figure>
+          <figure data-cat="Cumpleaños"><img src="img/lazos-rosados.jpg" alt="Minitorta con lazos rosados" loading="lazy"><figcaption><strong>Lazos rosados</strong><span>Cumpleaños</span></figcaption></figure>
+          <figure data-cat="Cumpleaños"><img src="img/meme-cumple.jpg" alt="Minitorta meme de cumpleaños" loading="lazy"><figcaption><strong>Meme de cumpleaños</strong><span>Cumpleaños</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CÓMO PEDIR ================= -->
+    <section class="seccion crema" id="como-pedir">
+      <div class="contenedor">
+        <header class="encabezado-seccion">
+          <p class="etiqueta">Cómo pedir</p>
+          <h2>Tu minitorta en tres pasos</h2>
+          <p>Pide con anticipación para que podamos preparar tu diseño con calma.</p>
+        </header>
+        <div class="tarjetas">
+          <article class="tarjeta"><span class="numero">1</span><h3>Elige o cuéntanos tu idea</h3><p>Escoge un diseño de la galería o envíanos el personaje, la frase o los colores que quieres.</p></article>
+          <article class="tarjeta"><span class="numero">2</span><h3>Registra y separa tu pedido</h3><p>Recibes un código de registro. Separa tu pedido con un adelanto y cancela el resto al recoger.</p></article>
+          <article class="tarjeta"><span class="numero">3</span><h3>Recibe tu minitorta</h3><p>La preparamos con tiempo para que llegue lista en la fecha de tu celebración.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACTO / PEDIDO ================= -->
+    <section class="seccion blanco" id="contacto">
+      <div class="contenedor contacto-grid">
+        <div>
+          <p class="etiqueta">Contacto</p>
+          <h2>Haz tu pedido</h2>
+          <p>Completa el formulario: te damos un <strong>código de registro</strong> con la fecha y hora de tu pedido, y se abrirá WhatsApp con todo listo para enviar.</p>
+          <div class="info"><span>WhatsApp</span><strong>+51 933 124 242</strong></div>
+          <div class="info"><span>Ubicación</span><strong>Huánuco, Perú</strong></div>
+          <div class="info"><span>Horario</span><strong>Consulta disponibilidad por WhatsApp</strong></div>
+        </div>
+
+        <form class="formulario" id="form-pedido" novalidate>
+          <div class="campo">
+            <label for="nombre">Tu nombre</label>
+            <input id="nombre" name="nombre" type="text" placeholder="Escribe tu nombre" maxlength="80" required>
+          </div>
+          <div class="campo">
+            <label for="telefono">Celular</label>
+            <input id="telefono" name="telefono" type="tel" placeholder="9 dígitos, ej.: 987654321" pattern="9[0-9]{8}" maxlength="9" required>
+          </div>
+          <div class="fila">
+            <div class="campo">
+              <label for="producto">Producto</label>
+              <select id="producto" name="producto" required>
+                <option value="1" data-precio="25">Minitorta personalizada · S/ 25</option>
+                <option value="2" data-precio="35">Box de cupcakes · S/ 35</option>
+                <option value="3" data-precio="50">Box grande (combo) · S/ 50</option>
+              </select>
+            </div>
+            <div class="campo campo-corto">
+              <label for="cantidad">Cantidad</label>
+              <input id="cantidad" name="cantidad" type="number" min="1" max="20" value="1" required>
+            </div>
+          </div>
+          <div class="fila">
+            <div class="campo">
+              <label for="celebracion">¿Qué celebras?</label>
+              <select id="celebracion" name="celebracion">
+                <option>Cumpleaños</option><option>Aniversario</option><option>Graduación</option><option>Otro</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="fecha">Fecha de entrega</label>
+              <input id="fecha" name="fecha" type="date" required>
+            </div>
+          </div>
+          <div class="campo">
+            <label for="tema">Personaje o tema (opcional)</label>
+            <input id="tema" name="tema" type="text" placeholder="Ej.: Stitch, mariposas, colores pastel" maxlength="100">
+          </div>
+          <div class="campo">
+            <label for="mensaje">Mensaje o detalle (opcional)</label>
+            <textarea id="mensaje" name="mensaje" rows="3" placeholder="Ej.: Feliz cumpleaños, mamá" maxlength="200"></textarea>
+          </div>
+          <div class="resumen">
+            <div><span>Total</span><strong id="r-total">S/ 25.00</strong></div>
+            <div><span>Adelanto sugerido (50%)</span><strong id="r-adelanto">S/ 12.50</strong></div>
+          </div>
+          <p class="error" id="error" role="alert"></p>
+          <button type="submit" class="btn btn-primario btn-bloque" id="btn-enviar">Registrar pedido y enviar por WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">Golden Bakery · Minitortas personalizadas · Huánuco, Perú · © 2026</footer>
+
+  <!-- Ventana: foto grande -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="cerrar" aria-label="Cerrar">&times;</button>
+    <img src="" alt="">
+    <p></p>
+  </div>
+
+  <!-- Ventana: comprobante del pedido -->
+  <div class="modal" id="modal" hidden>
+    <div class="ticket">
+      <p class="etiqueta">Pedido registrado</p>
+      <h3>Código de registro</h3>
+      <p class="codigo" id="t-codigo">—</p>
+      <dl>
+        <dt>Registrado el</dt><dd id="t-registro">—</dd>
+        <dt>Cliente</dt><dd id="t-cliente">—</dd>
+        <dt>Producto</dt><dd id="t-producto">—</dd>
+        <dt>Total</dt><dd id="t-total">—</dd>
+        <dt>Pagado</dt><dd id="t-pagado">S/ 0.00</dd>
+        <dt>Falta cancelar</dt><dd id="t-saldo" class="saldo">—</dd>
+        <dt>Entrega</dt><dd id="t-entrega">—</dd>
+      </dl>
+      <p class="nota" id="t-nota">Guarda tu código. Se abrirá WhatsApp para coordinar el adelanto.</p>
+      <div class="botones">
+        <a class="btn btn-primario" id="t-whatsapp" target="_blank" rel="noopener">Abrir WhatsApp</a>
+        <button class="btn btn-secundario" id="t-cerrar">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
