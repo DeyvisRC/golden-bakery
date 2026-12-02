@@ -149,3 +149,10 @@ form.addEventListener("submit", async e => {
 
 document.getElementById("t-cerrar").addEventListener("click", () => modal.hidden = true);
 modal.addEventListener("click", e => { if (e.target === modal) modal.hidden = true; });
+
+// ---------- App de escritorio: solo se muestra en computadoras con Windows ----------
+const plataforma = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent;
+const esCelular = (navigator.userAgentData && navigator.userAgentData.mobile) || /Android|iPhone|iPad|Mobi/i.test(navigator.userAgent);
+if (/win/i.test(plataforma) && !esCelular) {
+  document.querySelectorAll(".solo-windows").forEach(el => el.hidden = false);
+}

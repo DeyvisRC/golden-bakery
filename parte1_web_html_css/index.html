@@ -25,6 +25,7 @@
         <li><a href="#disenos">Diseños</a></li>
         <li><a href="#como-pedir">Cómo pedir</a></li>
         <li><a href="#contacto">Contacto</a></li>
+        <li class="solo-windows" hidden><a href="#app-escritorio">App de escritorio</a></li>
       </ul>
     </nav>
   </header>
@@ -212,6 +213,29 @@
           <p class="error" id="error" role="alert"></p>
           <button type="submit" class="btn btn-primario btn-bloque" id="btn-enviar">Registrar pedido</button>
         </form>
+      </div>
+    </section>
+
+    <!-- ================= APP DE ESCRITORIO (solo se muestra en PC con Windows) ================= -->
+    <section class="seccion crema solo-windows" id="app-escritorio" hidden>
+      <div class="contenedor descarga">
+        <svg class="descarga-icono" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="6" y="10" width="52" height="34" rx="5"/>
+          <path d="M24 54h16M32 44v10"/>
+          <path class="flecha" d="M32 18v15M25 27l7 7 7-7"/>
+        </svg>
+        <div>
+          <p class="etiqueta">Para la tienda · Windows</p>
+          <h2>App de escritorio Golden Bakery</h2>
+          <p>El formulario de pedidos hecho en NetBeans: registra pedidos en la tienda, cobra adelantos y recibe al instante los pedidos que llegan desde esta página.</p>
+          <ul class="requisitos">
+            <li>Windows 10 u 11</li>
+            <li>Java 8 o superior</li>
+            <li>XAMPP con la base de datos <strong>golden_bakery</strong></li>
+          </ul>
+          <a href="descargas/GoldenBakery.exe" download class="btn btn-primario">Descargar para Windows (.exe · 2.4 MB)</a>
+          <p class="nota-descarga">Si Windows muestra un aviso de seguridad, elige <strong>Más información → Ejecutar de todas formas</strong>.</p>
+        </div>
       </div>
     </section>
   </main>

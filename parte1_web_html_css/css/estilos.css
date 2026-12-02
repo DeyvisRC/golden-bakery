@@ -201,3 +201,14 @@ p { color: var(--texto-suave); }
 /* En pantallas bajas (celular) el comprobante se puede desplazar y no se corta arriba */
 .modal { overflow-y: auto; place-items: safe center; }
 @media (max-height: 760px) { .check { width: 64px; height: 64px; } .ticket { padding: 22px; } .ticket dl { padding: 12px; gap: 4px 14px; } }
+
+/* ---------- App de escritorio (solo Windows) ---------- */
+.solo-windows[hidden] { display: none !important; }
+.descarga { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; background: var(--blanco); border-radius: var(--radio); padding: 40px; box-shadow: var(--sombra); }
+.descarga-icono { width: 140px; height: 140px; fill: none; stroke: var(--principal); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.descarga-icono rect { fill: var(--crema); }
+.descarga-icono .flecha { stroke: var(--acento); stroke-width: 4; }
+.requisitos { margin: 14px 0 22px; padding-left: 20px; color: var(--texto-suave); }
+.requisitos li { margin: 4px 0; }
+.nota-descarga { font-size: .85rem; margin-top: 12px; }
+@media (max-width: 760px) { .descarga { grid-template-columns: 1fr; text-align: center; padding: 28px; } .descarga-icono { margin: 0 auto; width: 100px; height: 100px; } .requisitos { text-align: left; } }
