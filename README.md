@@ -87,7 +87,7 @@ parte2_java_netbeans_xampp/
 1. **XAMPP**: pulsa **Start** en **Apache** y **MySQL**.
 2. **Base de datos**: entra a http://localhost/phpmyadmin → **Importar** → `xampp/base_de_datos/golden_bakery.sql`.
 3. **Recibir pedidos de la web**: copia la carpeta `xampp/htdocs/goldenbakery` a `C:\xampp\htdocs\`.
-4. **Programa**: doble clic en `ejecutable/GoldenBakery.exe` (necesita Java 8 o superior instalado).
+4. **Programa**: doble clic en `ejecutable/GoldenBakery.exe` (necesita Java 8 o superior instalado). La primera vez se instala solo y crea el acceso directo **Golden Bakery** en el escritorio y en el menú Inicio.
 
 ### Conexión a la base de datos
 
