@@ -137,6 +137,11 @@ form.addEventListener("submit", async e => {
   document.getElementById("t-saldo").textContent = soles(registro.total);
   document.getElementById("t-entrega").textContent = fechaBonita(datos.fecha);
 
+  // Animación de "pedido registrado correctamente" (se reinicia cada vez)
+  const ticket = document.getElementById("ticket");
+  ticket.classList.remove("animar");
+  void ticket.offsetWidth;
+  ticket.classList.add("animar");
   modal.hidden = false;
   form.reset();
   calcularTotal();

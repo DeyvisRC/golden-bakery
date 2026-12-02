@@ -7,9 +7,11 @@ header('Content-Type: application/json; charset=utf-8');
 date_default_timezone_set('America/Lima');
 
 // Permite que la página publicada en Netlify envíe pedidos a este XAMPP
-$permitidos = ['https://golden-bakery-p20u.netlify.app', 'http://localhost', 'http://127.0.0.1', 'null'];  // 'null' = index.html abierto con doble clic
 $origen = $_SERVER['HTTP_ORIGIN'] ?? '';
-if (in_array($origen, $permitidos, true)) {
+$permitido = $origen === 'https://golden-bakery-p20u.netlify.app'          // página publicada
+    || $origen === 'null'                                                  // index.html abierto con doble clic
+    || preg_match('#^http://(localhost|127\.0\.0\.1)(:\d+)?$#', $origen); // XAMPP o Live Server de VS Code
+if ($permitido) {
     header("Access-Control-Allow-Origin: $origen");
     header('Vary: Origin');
     header('Access-Control-Allow-Methods: POST, OPTIONS');

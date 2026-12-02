@@ -227,9 +227,14 @@
 
   <!-- Ventana: comprobante del pedido -->
   <div class="modal" id="modal" hidden>
-    <div class="ticket">
-      <p class="etiqueta">Pedido registrado</p>
-      <h3>Código de registro</h3>
+    <div class="ticket" id="ticket">
+      <div class="confeti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <svg class="check" viewBox="0 0 80 80" aria-hidden="true">
+        <circle class="check-circulo" cx="40" cy="40" r="36"/>
+        <path class="check-marca" d="M24 41 l11 11 l21 -23"/>
+      </svg>
+      <h3 class="exito">¡Tu pedido se registró correctamente!</h3>
+      <p class="etiqueta">Código de registro</p>
       <p class="codigo" id="t-codigo">—</p>
       <dl>
         <dt>Registrado el</dt><dd id="t-registro">—</dd>
