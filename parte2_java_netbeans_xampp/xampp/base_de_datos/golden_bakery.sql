@@ -10,18 +10,7 @@ CREATE DATABASE golden_bakery CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE golden_bakery;
 
 -- -------------------------------------------------------------
--- 1. USUARIOS (personas que pueden entrar a la app de escritorio)
---    La clave se guarda cifrada con SHA-256, nunca en texto plano.
--- -------------------------------------------------------------
-CREATE TABLE usuarios (
-    id        INT AUTO_INCREMENT PRIMARY KEY,
-    usuario   VARCHAR(30)  NOT NULL UNIQUE,
-    clave     CHAR(64)     NOT NULL,
-    nombre    VARCHAR(80)  NOT NULL
-);
-
--- -------------------------------------------------------------
--- 2. PRODUCTOS (lo que vende la pastelería y su precio)
+-- 1. PRODUCTOS (lo que vende la pastelería y su precio)
 -- -------------------------------------------------------------
 CREATE TABLE productos (
     id          INT AUTO_INCREMENT PRIMARY KEY,
@@ -32,7 +21,7 @@ CREATE TABLE productos (
 );
 
 -- -------------------------------------------------------------
--- 3. CLIENTES
+-- 2. CLIENTES
 -- -------------------------------------------------------------
 CREATE TABLE clientes (
     id        INT AUTO_INCREMENT PRIMARY KEY,
@@ -41,7 +30,7 @@ CREATE TABLE clientes (
 );
 
 -- -------------------------------------------------------------
--- 4. PEDIDOS
+-- 3. PEDIDOS
 --    codigo          -> código de registro, ej.: GB-261202-001
 --    fecha_registro  -> día, fecha y hora exacta en que se hizo el pedido
 --    total           -> precio total del pedido
@@ -74,7 +63,7 @@ CREATE TABLE pedidos (
 );
 
 -- -------------------------------------------------------------
--- 5. PAGOS (historial: cada adelanto o pago queda con su fecha y hora)
+-- 4. PAGOS (historial: cada adelanto o pago queda con su fecha y hora)
 -- -------------------------------------------------------------
 CREATE TABLE pagos (
     id          INT AUTO_INCREMENT PRIMARY KEY,
@@ -86,7 +75,7 @@ CREATE TABLE pagos (
 );
 
 -- -------------------------------------------------------------
--- 6. VISTA para consultar todo junto
+-- 5. VISTA para consultar todo junto
 -- -------------------------------------------------------------
 CREATE VIEW v_pedidos AS
 SELECT  p.id, p.codigo,
@@ -103,10 +92,6 @@ JOIN productos pr ON pr.id = p.producto_id;
 -- =============================================================
 --  DATOS INICIALES
 -- =============================================================
--- Usuario: admin   Clave: admin123
-INSERT INTO usuarios (usuario, clave, nombre) VALUES
-('admin', SHA2('admin123', 256), 'Administrador');
-
 INSERT INTO productos (nombre, descripcion, precio) VALUES
 ('Minitorta personalizada', 'Diseño temático con personaje, frase y colores a elección', 25.00),
 ('Box de cupcakes',         'Cupcakes decorados con crema a juego con tu celebración',  35.00),

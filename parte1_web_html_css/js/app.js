@@ -1,7 +1,6 @@
 // =========================================================
 //  GOLDEN BAKERY - Comportamiento de la página
 // =========================================================
-const WHATSAPP = "51933124242";
 const soles = n => "S/ " + Number(n).toFixed(2);
 const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
 
@@ -89,6 +88,11 @@ function fechaBonita(iso) {            // "2026-12-05" -> "viernes 05/12/2026"
   return DIAS[new Date(a, m - 1, d).getDay()] + " " + d + "/" + m + "/" + a;
 }
 
+// ---------- Envío del pedido a la base de datos de XAMPP ----------
+// La página (parte 1, publicada en Netlify) envía cada pedido al XAMPP de la PC de la tienda
+// (parte 2): guardar_pedido.php lo guarda en MySQL y la app de NetBeans lo muestra.
+const SERVIDOR = "http://localhost/goldenbakery/guardar_pedido.php";
+
 form.addEventListener("submit", async e => {
   e.preventDefault();
   if (!validar()) return;
@@ -103,59 +107,39 @@ form.addEventListener("submit", async e => {
     mensaje: form.mensaje.value.trim(),
     fecha: fecha.value
   };
-  const total = calcularTotal();
   const nombreProducto = producto.selectedOptions[0].textContent.split("·")[0].trim();
 
   const btn = document.getElementById("btn-enviar");
   btn.disabled = true; btn.textContent = "Registrando…";
 
-  // Se intenta guardar en la base de datos (funciona cuando la web está en XAMPP)
-  let registro = null;
+  let registro;
   try {
-    const r = await fetch("guardar_pedido.php", {
+    const r = await fetch(SERVIDOR, {
       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(datos)
     });
-    const j = await r.json();
-    if (j.ok) registro = j; else throw new Error(j.error);
+    registro = await r.json();
+    if (!registro.ok) throw new Error(registro.error || "No se pudo registrar");
   } catch (err) {
-    console.warn("No se pudo guardar en la base de datos:", err.message);
+    errorBox.textContent = err instanceof TypeError
+      ? "No se pudo conectar con el sistema de pedidos. Verifica que XAMPP (Apache y MySQL) esté encendido."
+      : err.message;
+    return;
+  } finally {
+    btn.disabled = false; btn.textContent = "Registrar pedido";
   }
-  btn.disabled = false; btn.textContent = "Registrar pedido y enviar por WhatsApp";
 
-  const ahora = new Date();
-  const registradoEl = registro ? registro.registrado
-    : DIAS[ahora.getDay()] + " " + ahora.toLocaleDateString("es-PE") + " " + ahora.toLocaleTimeString("es-PE", { hour: "2-digit", minute: "2-digit" });
-
-  // Comprobante en pantalla
-  document.getElementById("t-codigo").textContent = registro ? registro.codigo : "Pendiente";
-  document.getElementById("t-registro").textContent = registradoEl;
+  // Comprobante en pantalla con los datos que guardó la base de datos
+  document.getElementById("t-codigo").textContent = registro.codigo;
+  document.getElementById("t-registro").textContent = registro.registrado;
   document.getElementById("t-cliente").textContent = datos.nombre;
   document.getElementById("t-producto").textContent = datos.cantidad + " × " + nombreProducto;
-  document.getElementById("t-total").textContent = soles(total);
-  document.getElementById("t-saldo").textContent = soles(total);
+  document.getElementById("t-total").textContent = soles(registro.total);
+  document.getElementById("t-saldo").textContent = soles(registro.total);
   document.getElementById("t-entrega").textContent = fechaBonita(datos.fecha);
-  document.getElementById("t-nota").textContent = registro
-    ? "Guarda tu código. Envía el mensaje de WhatsApp para coordinar tu adelanto."
-    : "No se pudo conectar con el sistema; la tienda te asignará el código por WhatsApp.";
-
-  // Mensaje de WhatsApp
-  const texto = [
-    "¡Hola Golden Bakery! Quiero hacer un pedido 🎂",
-    registro ? "*Código:* " + registro.codigo : "",
-    "*Registrado:* " + registradoEl,
-    "*Nombre:* " + datos.nombre,
-    "*Celular:* " + datos.telefono,
-    "*Producto:* " + datos.cantidad + " × " + nombreProducto,
-    "*Celebración:* " + datos.celebracion,
-    datos.tema ? "*Tema:* " + datos.tema : "",
-    datos.mensaje ? "*Mensaje:* " + datos.mensaje : "",
-    "*Entrega:* " + fechaBonita(datos.fecha),
-    "*Total:* " + soles(total) + " (adelanto sugerido " + soles(total / 2) + ")"
-  ].filter(Boolean).join("\n");
-  document.getElementById("t-whatsapp").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto);
 
   modal.hidden = false;
-  if (registro) form.reset(), calcularTotal();
+  form.reset();
+  calcularTotal();
 });
 
 document.getElementById("t-cerrar").addEventListener("click", () => modal.hidden = true);

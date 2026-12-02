@@ -3,13 +3,13 @@ package pe.unheval.goldenbakery;
 import java.util.Locale;
 import javax.swing.SwingUtilities;
 import pe.unheval.goldenbakery.vista.Estilo;
-import pe.unheval.goldenbakery.vista.LoginFrame;
+import pe.unheval.goldenbakery.vista.FormularioPedido;
 
 /**
  * GOLDEN BAKERY - Sistema de pedidos de minitortas personalizadas.
  * Programación 1 - Ingeniería Industrial - UNHEVAL.
  *
- * Clase principal: arranca la aplicación mostrando el inicio de sesión.
+ * Clase principal: abre el formulario de pedidos (diseñado en NetBeans).
  */
 public class App {
 
@@ -17,7 +17,7 @@ public class App {
         Locale.setDefault(new Locale("es", "PE"));
         SwingUtilities.invokeLater(() -> {
             Estilo.aplicarGlobal();
-            new LoginFrame().setVisible(true);
+            new FormularioPedido().setVisible(true);
         });
     }
 }

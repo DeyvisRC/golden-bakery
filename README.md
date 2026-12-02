@@ -1,15 +1,36 @@
 # Golden Bakery · Sistema de pedidos
 
 Proyecto del curso **Programación 1** – Ingeniería Industrial – Universidad Nacional Hermilio Valdizán (UNHEVAL).
+Pastelería de minitortas personalizadas en Huánuco.
 
-Pastelería de minitortas personalizadas en Huánuco. El proyecto tiene tres partes:
+El trabajo está dividido en **dos partes**:
 
-| Parte | Tecnología | Carpeta |
-|---|---|---|
-| Página web | HTML + CSS + JavaScript (diseño hecho en Figma) | `web/` |
-| Aplicación de escritorio | Java Swing (NetBeans 8.2, JDK 8) | `escritorio/` |
-| Base de datos | MySQL / MariaDB (XAMPP) | `base_de_datos/` |
-| Programa listo para usar | `.jar` ejecutable | `ejecutable/` |
+| Parte | Qué contiene | Herramientas | Carpeta |
+|---|---|---|---|
+| **1. Página web** | El diseño (hecho en Figma) | HTML + CSS (Visual Studio Code) | `parte1_web_html_css/` |
+| **2. Sistema** | Formulario de pedidos + base de datos | Java (NetBeans) + XAMPP (MySQL y Apache) | `parte2_java_netbeans_xampp/` |
+
+Página publicada: **https://golden-bakery-p20u.netlify.app/**
+
+## Cómo funciona
+
+```
+ Cliente en la página web (Parte 1)         Tienda (Parte 2)
+ ┌───────────────────────────┐   pedido   ┌──────────────────────────────┐
+ │ Formulario "Haz tu pedido"│ ─────────▶ │ XAMPP: guardar_pedido.php     │
+ │ (HTML + CSS + JS)         │            │   └─▶ MySQL golden_bakery     │
+ └───────────────────────────┘            │          ▲                   │
+                                          │          │ JDBC              │
+                                          │ App NetBeans: Formulario de  │
+                                          │ pedidos (lista se actualiza) │
+                                          └──────────────────────────────┘
+```
+
+1. El cliente llena el formulario de la página y pulsa **Registrar pedido**.
+2. El pedido se guarda en la base de datos **golden_bakery** de XAMPP y la página muestra su **código de registro** (ej.: `GB-261202-003`) con el día, la fecha y la hora.
+3. En la aplicación de escritorio el pedido aparece solo en **Pedidos recibidos** (origen *Web*). Desde ahí se cobra el adelanto, se cambia el estado o se modifica.
+
+Para que lleguen los pedidos de la web, la PC de la tienda debe tener **XAMPP encendido** (Apache y MySQL). La aplicación `GoldenBakery.exe` los enciende automáticamente.
 
 ## Productos y precios
 
@@ -22,43 +43,68 @@ Pastelería de minitortas personalizadas en Huánuco. El proyecto tiene tres par
 ## Qué guarda cada pedido
 
 - **Código de registro** automático: `GB-AAMMDD-NNN` (ej.: `GB-261202-003` = 3.er pedido del 02/12/2026)
-- **Día, fecha y hora** exactas en que se registró el pedido
-- Cliente y celular
-- Producto, cantidad y precio
+- **Día, fecha y hora** exactas en que se registró
+- Cliente y celular, producto, cantidad y precio
 - **Total**, **cuánto pagó** y **cuánto falta cancelar** (se calcula solo)
-- Historial de pagos (cada adelanto con su fecha, hora y método: Efectivo, Yape, Plin, Transferencia)
-- **Día y hora de entrega**
-- Estado: Pendiente → En preparación → Listo → Entregado (o Cancelado)
-- Origen: pedido hecho en la tienda o desde la web
+- Historial de pagos (cada pago con su fecha, hora y método: Efectivo, Yape, Plin, Transferencia)
+- **Día y hora de entrega**, estado (Pendiente → En preparación → Listo → Entregado) y origen (Web o Tienda)
 
-## Cómo instalarlo
+---
 
-### 1. Base de datos
-1. Abre el **Panel de Control de XAMPP** y pulsa **Start** en **Apache** y **MySQL**.
-2. Entra a http://localhost/phpmyadmin
-3. Pestaña **Importar** → elige `base_de_datos/golden_bakery.sql` → **Continuar**.
-
-### 2. Aplicación de escritorio (sin NetBeans)
-Doble clic en **`ejecutable/Iniciar Golden Bakery.bat`** (enciende MySQL si está apagado y abre la app).
-También puedes hacer doble clic en `GoldenBakery.jar`.
-
-- Usuario: **admin**
-- Contraseña: **admin123**
-
-> Si tu MySQL tiene contraseña, crea `conexion.properties` junto al `.jar` con la línea `clave=tu_clave`.
-
-### 3. Abrir el código en NetBeans
-**File → Open Project** → elige la carpeta `escritorio`. Para generar el `.jar`: **Clean and Build** (queda en `escritorio/dist`).
-
-### 4. Página web
-Copia la carpeta `web` a `C:\xampp\htdocs\goldenbakery` y abre http://localhost/goldenbakery
-
-Los pedidos hechos en la web se guardan en la misma base de datos (`guardar_pedido.php`) y aparecen en la aplicación de escritorio con origen **Web**. Después se abre WhatsApp con el pedido y su código.
-
-## Estructura de la base de datos
+## PARTE 1 · Página web (HTML + CSS)
 
 ```
-usuarios (id, usuario, clave SHA-256, nombre)
+parte1_web_html_css/
+├── index.html        → estructura de la página
+├── css/estilos.css   → todo el diseño (colores, tipografías, tarjetas, galería)
+├── js/app.js         → galería, precios del formulario y envío del pedido a XAMPP
+└── img/              → fotos de las minitortas
+```
+
+Se abre con **Visual Studio Code**. Está publicada en Netlify (el archivo `netlify.toml` le indica a Netlify que publique esta carpeta).
+
+## PARTE 2 · Java (NetBeans) + XAMPP
+
+```
+parte2_java_netbeans_xampp/
+├── netbeans_escritorio/            → proyecto NetBeans (File → Open Project)
+│   └── src/pe/unheval/goldenbakery/
+│       ├── App.java                → clase principal: abre el formulario
+│       ├── vista/FormularioPedido.java + FormularioPedido.form  → el formulario (pestaña Design)
+│       ├── vista/Estilo.java, Icono.java
+│       ├── datos/Conexion.java     → conexión a MySQL (Run File = prueba de conexión)
+│       ├── datos/PedidoDAO.java, ProductoDAO.java
+│       └── modelo/Pedido.java, Producto.java, Pago.java, Formato.java
+├── xampp/
+│   ├── base_de_datos/golden_bakery.sql      → se importa en phpMyAdmin
+│   └── htdocs/goldenbakery/guardar_pedido.php → va en C:\xampp\htdocs\goldenbakery\
+└── ejecutable/
+    ├── GoldenBakery.exe            → programa listo (doble clic)
+    └── GoldenBakery.jar
+```
+
+### Instalación
+1. **XAMPP**: pulsa **Start** en **Apache** y **MySQL**.
+2. **Base de datos**: entra a http://localhost/phpmyadmin → **Importar** → `xampp/base_de_datos/golden_bakery.sql`.
+3. **Recibir pedidos de la web**: copia la carpeta `xampp/htdocs/goldenbakery` a `C:\xampp\htdocs\`.
+4. **Programa**: doble clic en `ejecutable/GoldenBakery.exe` (necesita Java 8 o superior instalado).
+
+### Conexión a la base de datos
+
+| Dato | Valor |
+|---|---|
+| Servidor | `localhost` |
+| Puerto | `3306` |
+| Base de datos | `golden_bakery` |
+| Usuario | `root` |
+| Contraseña | *(vacía, la de XAMPP por defecto)* |
+| URL JDBC | `jdbc:mysql://localhost:3306/golden_bakery` |
+
+Si tu MySQL tiene contraseña, crea `conexion.properties` junto al programa con la línea `clave=tu_clave`.
+
+### Estructura de la base de datos
+
+```
 productos(id, nombre, descripcion, precio, activo)
 clientes (id, nombre, telefono)
 pedidos  (id, codigo, cliente_id → clientes, producto_id → productos, cantidad,
@@ -67,26 +113,4 @@ pedidos  (id, codigo, cliente_id → clientes, producto_id → productos, cantid
           estado, origen)
 pagos    (id, pedido_id → pedidos, monto, metodo, fecha_pago)
 v_pedidos  → vista que une pedidos + clientes + productos
-```
-
-## Estructura del código Java
-
-```
-pe.unheval.goldenbakery
-├── App.java                 → clase principal (main)
-├── datos/                   → acceso a MySQL (JDBC)
-│   ├── Conexion.java
-│   ├── UsuarioDAO.java      → inicio de sesión
-│   ├── ProductoDAO.java     → lista de productos y precios
-│   └── PedidoDAO.java       → registrar, listar, modificar, pagar, eliminar
-├── modelo/                  → clases de datos
-│   ├── Pedido.java, Producto.java, Pago.java
-│   └── Formato.java         → soles, día/fecha/hora en español
-└── vista/                   → ventanas (Swing)
-    ├── LoginFrame.java      → inicio de sesión
-    ├── PrincipalFrame.java  → resumen + tabla de pedidos + búsqueda
-    ├── PedidoDialog.java    → formulario nuevo / modificar pedido
-    ├── PagoDialog.java      → registrar adelanto o cancelación
-    ├── ComprobanteDialog.java → comprobante imprimible
-    ├── Estilo.java, Icono.java
 ```

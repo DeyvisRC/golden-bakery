@@ -1,10 +1,25 @@
 <?php
 // =========================================================
 //  GOLDEN BAKERY - Guarda en MySQL los pedidos hechos desde la web
-//  Requiere XAMPP (Apache + MySQL) y que la carpeta "web" esté en htdocs.
+//  Va en C:\xampp\htdocs\goldenbakery\ (Apache + MySQL encendidos en XAMPP).
 // =========================================================
 header('Content-Type: application/json; charset=utf-8');
 date_default_timezone_set('America/Lima');
+
+// Permite que la página publicada en Netlify envíe pedidos a este XAMPP
+$permitidos = ['https://golden-bakery-p20u.netlify.app', 'http://localhost', 'http://127.0.0.1', 'null'];  // 'null' = index.html abierto con doble clic
+$origen = $_SERVER['HTTP_ORIGIN'] ?? '';
+if (in_array($origen, $permitidos, true)) {
+    header("Access-Control-Allow-Origin: $origen");
+    header('Vary: Origin');
+    header('Access-Control-Allow-Methods: POST, OPTIONS');
+    header('Access-Control-Allow-Headers: Content-Type');
+    header('Access-Control-Allow-Private-Network: true');
+}
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    http_response_code(204);
+    exit;
+}
 
 function responder($datos, $codigo = 200) {
     http_response_code($codigo);

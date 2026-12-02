@@ -1,0 +1,3 @@
+# Netlify publica solo la PARTE 1 (página web: HTML + CSS)
+[build]
+  publish = "parte1_web_html_css"

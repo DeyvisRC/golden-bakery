@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Proyecto de NetBeans. NetBeans genera nbproject/build-impl.xml automáticamente al abrirlo. -->
+<project name="GoldenBakery" default="default" basedir=".">
+    <description>Golden Bakery - Sistema de pedidos</description>
+    <import file="nbproject/build-impl.xml"/>
+
+    <!--
+        Después de "Clean and Build", mete las librerías de lib/ (conector MySQL)
+        dentro de dist/GoldenBakery.jar, para que el .jar funcione solo con doble clic.
+    -->
+    <target name="-post-jar">
+        <jar destfile="${dist.dir}/GoldenBakery-temp.jar" duplicate="preserve">
+            <zipfileset src="${dist.jar}" excludes="META-INF/*.SF,META-INF/*.DSA,META-INF/*.RSA"/>
+            <zipgroupfileset dir="lib" includes="*.jar"/>
+            <manifest>
+                <attribute name="Main-Class" value="${main.class}"/>
+            </manifest>
+        </jar>
+        <move file="${dist.dir}/GoldenBakery-temp.jar" tofile="${dist.jar}" overwrite="true"/>
+        <delete dir="${dist.dir}/lib" failonerror="false"/>
+        <delete file="${dist.dir}/README.TXT" failonerror="false"/>
+    </target>
+</project>

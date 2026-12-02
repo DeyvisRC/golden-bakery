@@ -61,8 +61,39 @@ public final class Conexion {
         }
         if (e.getErrorCode() == 1049) {
             return "La base de datos 'golden_bakery' no existe.\n\n"
-                    + "Impórtala en phpMyAdmin con el archivo base_de_datos/golden_bakery.sql";
+                    + "Impórtala en phpMyAdmin con el archivo xampp/base_de_datos/golden_bakery.sql";
         }
         return "Error de base de datos:\n" + e.getMessage();
+    }
+
+    /**
+     * Prueba de conexión: en NetBeans, clic derecho en este archivo > Run File (Shift+F6).
+     * Muestra a qué servidor, puerto y base de datos se conecta la aplicación y sus tablas.
+     */
+    public static void main(String[] args) {
+        System.out.println("=== PRUEBA DE CONEXION - GOLDEN BAKERY ===");
+        System.out.println("URL JDBC : " + url);
+        System.out.println("Usuario  : " + usuario);
+        System.out.println("Clave    : " + (clave.isEmpty() ? "(vacia, la de XAMPP por defecto)" : "******"));
+        try (Connection cn = obtener();
+             java.sql.Statement st = cn.createStatement();
+             java.sql.ResultSet rs = st.executeQuery(
+                     "SELECT TABLE_NAME, TABLE_TYPE, TABLE_ROWS FROM information_schema.TABLES "
+                     + "WHERE TABLE_SCHEMA = DATABASE() ORDER BY TABLE_TYPE, TABLE_NAME")) {
+            java.sql.DatabaseMetaData md = cn.getMetaData();
+            System.out.println("Servidor : " + md.getDatabaseProductName() + " " + md.getDatabaseProductVersion());
+            System.out.println("Base     : " + cn.getCatalog());
+            System.out.println("RESULTADO: CONECTADO CORRECTAMENTE");
+            System.out.println();
+            System.out.println("Tablas de la base de datos:");
+            while (rs.next()) {
+                String filas = rs.getString(3) == null ? "-" : rs.getString(3);
+                System.out.printf("  %-12s %-8s filas: %s%n", rs.getString(1),
+                        "VIEW".equals(rs.getString(2)) ? "(vista)" : "(tabla)", filas);
+            }
+        } catch (SQLException e) {
+            System.out.println("RESULTADO: NO SE PUDO CONECTAR");
+            System.out.println(explicar(e));
+        }
     }
 }

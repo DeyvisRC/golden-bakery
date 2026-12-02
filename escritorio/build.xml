@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!-- Proyecto de NetBeans. NetBeans genera nbproject/build-impl.xml automáticamente al abrirlo. -->
-<project name="GoldenBakery" default="default" basedir=".">
-    <description>Golden Bakery - Sistema de pedidos</description>
-    <import file="nbproject/build-impl.xml"/>
-</project>

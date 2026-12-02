@@ -1,7 +1,13 @@
 # Archivos que genera NetBeans al compilar (no se suben)
-escritorio/build/
-escritorio/dist/
-escritorio/nbproject/private/
+parte2_java_netbeans_xampp/netbeans_escritorio/build/
+parte2_java_netbeans_xampp/netbeans_escritorio/dist/
+parte2_java_netbeans_xampp/netbeans_escritorio/nbproject/private/
 
 # Configuración local de cada computadora
 conexion.properties
+
+# Contraseña de MySQL de InfinityFree (no subir a GitHub)
+infinityfree/htdocs/config.php
+
+# Version anterior para InfinityFree (ya no se usa)
+infinityfree/
