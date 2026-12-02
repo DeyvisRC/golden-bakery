@@ -155,4 +155,6 @@ const plataforma = (navigator.userAgentData && navigator.userAgentData.platform)
 const esCelular = (navigator.userAgentData && navigator.userAgentData.mobile) || /Android|iPhone|iPad|Mobi/i.test(navigator.userAgent);
 if (/win/i.test(plataforma) && !esCelular) {
   document.querySelectorAll(".solo-windows").forEach(el => el.hidden = false);
+  // Si se abrió el enlace directo (#app-escritorio), ir a la sección ya visible
+  if (location.hash === "#app-escritorio") document.getElementById("app-escritorio").scrollIntoView();
 }
