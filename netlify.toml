@@ -1,3 +1,6 @@
-# Netlify publica solo la PARTE 1 (página web: HTML + CSS)
+# Netlify publica solo la PARTE 1 (página web: HTML + CSS).
+# "base" reemplaza la carpeta antigua "web" que estaba configurada en Netlify.
 [build]
-  publish = "parte1_web_html_css"
+  base = "parte1_web_html_css"
+  publish = "."
+  command = ""
