@@ -15,22 +15,21 @@ Página publicada: **https://golden-bakery-p20u.netlify.app/**
 ## Cómo funciona
 
 ```
- Cliente en la página web (Parte 1)         Tienda (Parte 2)
- ┌───────────────────────────┐   pedido   ┌──────────────────────────────┐
- │ Formulario "Haz tu pedido"│ ─────────▶ │ XAMPP: guardar_pedido.php     │
- │ (HTML + CSS + JS)         │            │   └─▶ MySQL golden_bakery     │
- └───────────────────────────┘            │          ▲                   │
-                                          │          │ JDBC              │
-                                          │ App NetBeans: Formulario de  │
-                                          │ pedidos (lista se actualiza) │
-                                          └──────────────────────────────┘
+ Cliente (celular o PC)        Internet (Netlify)              PC de la tienda (Parte 2)
+ ┌──────────────────────┐ POST ┌────────────────────────┐ cada 8 s ┌──────────────────────────┐
+ │ Página web (Parte 1) │ ───▶ │ Buzón /api/pedidos     │ ◀─────── │ App NetBeans (Java)      │
+ │ "Haz tu pedido"      │      │ (nube/funciones/       │  con     │   └─▶ MySQL golden_bakery│
+ └──────────────────────┘      │  pedidos.mjs)          │  clave   │       (XAMPP, por JDBC)  │
+                               └────────────────────────┘          └──────────────────────────┘
 ```
 
-1. El cliente llena el formulario de la página y pulsa **Registrar pedido**.
-2. El pedido se guarda en la base de datos **golden_bakery** de XAMPP y la página muestra su **código de registro** (ej.: `GB-261202-003`) con el día, la fecha y la hora.
-3. En la aplicación de escritorio el pedido aparece solo en **Pedidos recibidos** (origen *Web*). Desde ahí se cobra el adelanto, se cambia el estado o se modifica.
+1. El cliente llena el formulario de la página **desde cualquier celular o PC** y pulsa **Registrar pedido**.
+2. El pedido se guarda en el **buzón de pedidos** en internet y la página muestra al instante su **código de registro** (ej.: `GB-261203-W01`; la **W** indica que vino de la web) con el día, la fecha y la hora.
+3. La aplicación de escritorio revisa el buzón cada 8 segundos, guarda los pedidos nuevos en la base de datos **golden_bakery** de XAMPP (origen *Web*) y los quita del buzón. Desde ahí se cobra el adelanto, se cambia el estado o se modifica.
 
-Para que lleguen los pedidos de la web, la PC de la tienda debe tener **XAMPP encendido** (Apache y MySQL). La aplicación `GoldenBakery.exe` los enciende automáticamente.
+Si la PC de la tienda está apagada, los pedidos esperan en el buzón y entran a XAMPP apenas se abre la aplicación. El buzón está protegido con la **clave de pedidos web** de la tienda (se escribe una vez en la app y queda en `conexion.properties`; en el código solo está su huella SHA-256).
+
+Si abres la página en la PC de la tienda como archivo local o con Live Server, el pedido va directo a XAMPP por `guardar_pedido.php`.
 
 ## Productos y precios
 
@@ -74,7 +73,9 @@ parte2_java_netbeans_xampp/
 │       ├── vista/Estilo.java, Icono.java
 │       ├── datos/Conexion.java     → conexión a MySQL (Run File = prueba de conexión)
 │       ├── datos/PedidoDAO.java, ProductoDAO.java
+│       ├── datos/PedidosWeb.java   → trae los pedidos del buzón de internet a MySQL
 │       └── modelo/Pedido.java, Producto.java, Pago.java, Formato.java
+├── nube/funciones/pedidos.mjs    → buzón de pedidos en Netlify (recibe los pedidos de la web)
 ├── xampp/
 │   ├── base_de_datos/golden_bakery.sql      → se importa en phpMyAdmin
 │   └── htdocs/goldenbakery/guardar_pedido.php → va en C:\xampp\htdocs\goldenbakery\

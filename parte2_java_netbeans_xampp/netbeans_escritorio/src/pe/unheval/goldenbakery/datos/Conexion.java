@@ -23,12 +23,26 @@ public final class Conexion {
     private static String url;
     private static String usuario;
     private static String clave;
+    private static final File ARCHIVO = new File("conexion.properties");
+    private static final Properties p = new Properties();
 
     private Conexion() { }
 
+    /** Un ajuste de conexion.properties (por ejemplo, clave_web para el buzón de pedidos de la web). */
+    public static String ajuste(String nombre, String porDefecto) {
+        return p.getProperty(nombre, porDefecto).trim();
+    }
+
+    /** Guarda un ajuste en conexion.properties, junto al programa. */
+    public static void guardarAjuste(String nombre, String valor) throws java.io.IOException {
+        p.setProperty(nombre, valor);
+        try (java.io.OutputStream out = new java.io.FileOutputStream(ARCHIVO)) {
+            p.store(out, "Golden Bakery - configuracion de esta computadora");
+        }
+    }
+
     static {
-        Properties p = new Properties();
-        File archivo = new File("conexion.properties");
+        File archivo = ARCHIVO;
         if (archivo.exists()) {
             try (InputStream in = new FileInputStream(archivo)) {
                 p.load(in);

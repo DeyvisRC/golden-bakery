@@ -30,6 +30,7 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import pe.unheval.goldenbakery.datos.Conexion;
 import pe.unheval.goldenbakery.datos.PedidoDAO;
+import pe.unheval.goldenbakery.datos.PedidosWeb;
 import pe.unheval.goldenbakery.datos.ProductoDAO;
 import pe.unheval.goldenbakery.modelo.Formato;
 import pe.unheval.goldenbakery.modelo.Pedido;
@@ -47,6 +48,7 @@ import pe.unheval.goldenbakery.modelo.Producto;
 public class FormularioPedido extends javax.swing.JFrame {
 
     private final PedidoDAO dao = new PedidoDAO();
+    private final PedidosWeb buzonWeb = new PedidosWeb();   // pedidos hechos en la página web
     private final List<Pedido> pedidos = new ArrayList<>();
     private final Set<String> codigosVistos = new HashSet<>();
     private final DefaultTableModel modeloPedidos = new DefaultTableModel(
@@ -132,7 +134,82 @@ public class FormularioPedido extends javax.swing.JFrame {
         reloj.setInitialDelay(0);
         reloj.start();
         new Timer(5000, e -> recargarLista(true)).start();
+        iniciarPedidosWeb();
         setLocationRelativeTo(null);
+    }
+
+    // ================= PEDIDOS DE LA PÁGINA WEB =================
+    /**
+     * Cada 8 segundos, en segundo plano, trae los pedidos que los clientes hicieron en la página
+     * (desde cualquier celular o PC) y los guarda en la base de datos de XAMPP.
+     * La línea de abajo de la lista muestra el estado; un clic en ella permite cambiar la clave.
+     */
+    private void iniciarPedidosWeb() {
+        lblAyuda2.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
+        lblAyuda2.setToolTipText("Clic para escribir la clave de pedidos web");
+        lblAyuda2.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent e) {
+                pedirClaveWeb();
+            }
+        });
+        if (!PedidosWeb.tieneClave()) {
+            estadoWeb("Pedidos web: falta la clave (haz clic aquí)", Estilo.ACENTO);
+            javax.swing.SwingUtilities.invokeLater(this::pedirClaveWeb);
+        }
+        java.util.Timer revisor = new java.util.Timer("pedidos-web", true);
+        revisor.schedule(new java.util.TimerTask() {
+            @Override
+            public void run() {
+                revisarBuzonWeb();
+            }
+        }, 1500, 8000);
+    }
+
+    private synchronized void revisarBuzonWeb() {
+        if (!PedidosWeb.tieneClave()) {
+            return;
+        }
+        try {
+            int nuevos = buzonWeb.sincronizar();
+            if (nuevos > 0) {
+                javax.swing.SwingUtilities.invokeLater(() -> recargarLista(true));
+            }
+            estadoWeb("Pedidos web: conectado · revisado " + LocalTime.now().withNano(0), Estilo.VERDE);
+        } catch (PedidosWeb.ClaveIncorrectaException ex) {
+            estadoWeb("Pedidos web: clave incorrecta (haz clic aquí)", Estilo.ACENTO);
+        } catch (java.io.IOException ex) {
+            estadoWeb("Pedidos web: sin internet, se reintenta solo", Estilo.ACENTO);
+        } catch (SQLException ex) {
+            estadoWeb("Pedidos web: esperando a MySQL (XAMPP)", Estilo.ACENTO);
+        } catch (RuntimeException ex) {
+            estadoWeb("Pedidos web: error al leer un pedido", Estilo.ACENTO);
+        }
+    }
+
+    private void estadoWeb(String texto, Color color) {
+        javax.swing.SwingUtilities.invokeLater(() -> {
+            lblAyuda2.setText(texto);
+            lblAyuda2.setForeground(color);
+        });
+    }
+
+    private void pedirClaveWeb() {
+        String clave = JOptionPane.showInputDialog(this,
+                "Escribe la clave de pedidos web de la tienda.\n"
+                + "Con ella este programa recibe los pedidos hechos en la página\n"
+                + "desde cualquier celular o computadora.",
+                "Pedidos de la página web", JOptionPane.QUESTION_MESSAGE);
+        if (clave == null || clave.trim().isEmpty()) {
+            return;
+        }
+        try {
+            Conexion.guardarAjuste("clave_web", clave.trim());
+            estadoWeb("Pedidos web: comprobando la clave…", Estilo.TEXTO);
+            new Thread(this::revisarBuzonWeb, "pedidos-web-clave").start();
+        } catch (java.io.IOException ex) {
+            Estilo.error(this, "No se pudo guardar la clave: " + ex.getMessage());
+        }
     }
 
     /**

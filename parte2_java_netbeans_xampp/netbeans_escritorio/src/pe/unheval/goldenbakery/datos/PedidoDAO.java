@@ -177,6 +177,52 @@ public class PedidoDAO {
         }
     }
 
+    /**
+     * Guarda un pedido que llegó por el buzón de la web (ya trae su código GB-AAMMDD-W01).
+     * @return false si ese código ya estaba en la base de datos (no lo duplica)
+     */
+    public boolean importarWeb(String codigo, String cliente, String telefono, int productoId, int cantidad,
+            BigDecimal precio, BigDecimal total, String celebracion, String tema, String mensaje,
+            java.time.LocalDate fechaEntrega, LocalDateTime fechaRegistro) throws SQLException {
+        try (Connection cn = Conexion.obtener()) {
+            cn.setAutoCommit(false);
+            try {
+                try (PreparedStatement ps = cn.prepareStatement("SELECT 1 FROM pedidos WHERE codigo = ?")) {
+                    ps.setString(1, codigo);
+                    try (ResultSet rs = ps.executeQuery()) {
+                        if (rs.next()) {
+                            cn.rollback();
+                            return false;
+                        }
+                    }
+                }
+                int clienteId = obtenerCliente(cn, cliente, telefono);
+                try (PreparedStatement ps = cn.prepareStatement(
+                        "INSERT INTO pedidos (codigo, cliente_id, producto_id, cantidad, precio_unitario, total,"
+                        + " celebracion, tema, mensaje, fecha_registro, fecha_entrega, origen)"
+                        + " VALUES (?,?,?,?,?,?,?,?,?,?,?, 'Web')")) {
+                    ps.setString(1, codigo);
+                    ps.setInt(2, clienteId);
+                    ps.setInt(3, productoId);
+                    ps.setInt(4, cantidad);
+                    ps.setBigDecimal(5, precio);
+                    ps.setBigDecimal(6, total);
+                    ps.setString(7, celebracion);
+                    ps.setString(8, vacioANull(tema));
+                    ps.setString(9, vacioANull(mensaje));
+                    ps.setTimestamp(10, Timestamp.valueOf(fechaRegistro));
+                    ps.setDate(11, Date.valueOf(fechaEntrega));
+                    ps.executeUpdate();
+                }
+                cn.commit();
+                return true;
+            } catch (SQLException e) {
+                cn.rollback();
+                throw e;
+            }
+        }
+    }
+
     /** Código correlativo por día. Ej.: el tercer pedido del 02/12/2026 es GB-261202-003. */
     private String generarCodigo(Connection cn, LocalDateTime fecha) throws SQLException {
         String prefijo = "GB-" + fecha.format(DateTimeFormatter.ofPattern("yyMMdd")) + "-";
