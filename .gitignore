@@ -11,3 +11,6 @@ infinityfree/htdocs/config.php
 
 # Version anterior para InfinityFree (ya no se usa)
 infinityfree/
+
+# Librerías que instala Netlify para el buzón de pedidos
+node_modules/

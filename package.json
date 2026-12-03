@@ -1,0 +1,8 @@
+{
+  "name": "golden-bakery",
+  "private": true,
+  "description": "Solo para Netlify: librería del buzón de pedidos (parte2_java_netbeans_xampp/nube).",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}

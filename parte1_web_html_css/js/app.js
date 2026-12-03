@@ -88,10 +88,12 @@ function fechaBonita(iso) {            // "2026-12-05" -> "viernes 05/12/2026"
   return DIAS[new Date(a, m - 1, d).getDay()] + " " + d + "/" + m + "/" + a;
 }
 
-// ---------- Envío del pedido a la base de datos de XAMPP ----------
-// La página (parte 1, publicada en Netlify) envía cada pedido al XAMPP de la PC de la tienda
-// (parte 2): guardar_pedido.php lo guarda en MySQL y la app de NetBeans lo muestra.
-const SERVIDOR = "http://localhost/goldenbakery/guardar_pedido.php";
+// ---------- Envío del pedido ----------
+// Publicada en internet (Netlify): el pedido va al buzón /api/pedidos, que funciona desde
+// cualquier celular o PC; la app de escritorio lo pasa luego a la base de datos de XAMPP.
+// Abierta en la PC de la tienda (archivo local o Live Server): va directo a XAMPP.
+const EN_INTERNET = location.protocol === "https:";
+const SERVIDOR = EN_INTERNET ? "/api/pedidos" : "http://localhost/goldenbakery/guardar_pedido.php";
 
 form.addEventListener("submit", async e => {
   e.preventDefault();
@@ -120,9 +122,10 @@ form.addEventListener("submit", async e => {
     registro = await r.json();
     if (!registro.ok) throw new Error(registro.error || "No se pudo registrar");
   } catch (err) {
-    errorBox.textContent = err instanceof TypeError
-      ? "No se pudo conectar con el sistema de pedidos. Verifica que XAMPP (Apache y MySQL) esté encendido."
-      : err.message;
+    const sinConexion = err instanceof TypeError || err instanceof SyntaxError;
+    errorBox.textContent = !sinConexion ? err.message
+      : EN_INTERNET ? "No se pudo enviar el pedido. Revisa tu conexión a internet e inténtalo de nuevo."
+      : "No se pudo conectar con el sistema de pedidos. Verifica que XAMPP (Apache y MySQL) esté encendido.";
     return;
   } finally {
     btn.disabled = false; btn.textContent = "Registrar pedido";

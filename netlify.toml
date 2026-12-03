@@ -1,6 +1,7 @@
-# Netlify publica solo la PARTE 1 (página web: HTML + CSS).
+# Netlify publica la PARTE 1 (página web: HTML + CSS) y el buzón de pedidos de la PARTE 2.
 # "base" reemplaza la carpeta antigua "web" que estaba configurada en Netlify.
 [build]
-  base = "parte1_web_html_css"
-  publish = "."
+  base = "."
+  publish = "parte1_web_html_css"
+  functions = "parte2_java_netbeans_xampp/nube/funciones"
   command = ""
